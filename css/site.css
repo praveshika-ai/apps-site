@@ -1,0 +1,26 @@
+/* What these pages add to paper.css. */
+.page { padding-top: 28px; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 56px; }
+.top .home { font: 500 14px/20px var(--sans); color: var(--text-secondary); text-decoration: none; padding: 14px 0; }
+.intro { display: grid; gap: 16px; margin-bottom: 36px; }
+.shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 28px 0; }
+.shots img { width: 100%; height: auto; display: block; border-radius: 16px; border: 1px solid var(--hairline); }
+.group a.row { text-decoration: none; }
+.group a.row:focus-visible { outline: 2px solid var(--violet-deep); outline-offset: -2px; }
+.row img { width: 32px; height: 32px; flex: none; }
+.row .caption-line { color: var(--text-secondary); }
+.words h1 { font: 400 40px/43px var(--serif); letter-spacing: -0.8px; margin: 0 0 16px; text-wrap: balance; }
+.words h2 { font: 400 22px/27px var(--serif); letter-spacing: -0.2px; margin: 36px 0 8px; }
+.words h3 { font: 500 16px/23px var(--sans); margin: 22px 0 2px; }
+.words p, .words li { font: 400 16px/24px var(--sans); color: var(--text-secondary); margin: 0 0 12px; }
+.words strong { color: var(--text); font-weight: 500; }
+.words ul { padding-left: 20px; }
+.words .wide { overflow-x: auto; }
+.words table { border-collapse: collapse; width: 100%; font: 400 14px/20px var(--sans); color: var(--text-secondary); margin: 4px 0 16px; }
+.words th { text-align: left; font-weight: 500; color: var(--text); }
+.words th, .words td { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--hairline); vertical-align: top; }
+.words code { font: 400 13px/20px ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
+.foot { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--hairline); display: flex; flex-wrap: wrap; gap: 4px 20px; font: 400 13px/20px var(--sans); color: var(--text-secondary); }
+.foot a { color: var(--text-secondary); padding: 8px 0; }
+.foot span { padding: 8px 0; }
+@media (max-width: 420px) { .shots { gap: 8px; } .shots img { border-radius: 10px; } }

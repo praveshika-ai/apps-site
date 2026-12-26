@@ -1,0 +1,177 @@
+/*
+  Paper, the Praveshika design kit, 1.1.0. The web edition, for apps.praveshika.ai and any page of ours.
+  Shared by every app: change it in praveshika-design, then copy it here. Fonts are expected in ../fonts/.
+  Light only, as in the apps: no prefers-color-scheme: dark.
+*/
+
+@font-face { font-family: "Geist"; src: url("../fonts/geist_regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Geist"; src: url("../fonts/geist_medium.ttf") format("truetype"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Geist"; src: url("../fonts/geist_semibold.ttf") format("truetype"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Newsreader"; src: url("../fonts/newsreader_regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Newsreader"; src: url("../fonts/newsreader_medium.ttf") format("truetype"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Newsreader"; src: url("../fonts/newsreader_italic.ttf") format("truetype"); font-weight: 400; font-style: italic; font-display: swap; }
+
+:root {
+  color-scheme: light;
+
+  --paper: #F5F4F1;
+  --surface: #FFFFFF;
+  --surface-raised: #F3F2EE;
+  --well: #F0EFEB;
+  --hairline: rgba(20, 20, 20, 0.08);
+  --hairline-strong: rgba(20, 20, 20, 0.15);
+  --skeleton: rgba(20, 20, 20, 0.06);
+  --shadow: rgba(11, 18, 32, 0.18);
+  --scrim: rgba(0, 0, 0, 0.4);
+
+  --text: #1D1D1F;
+  --text-secondary: #5B606B;
+  --text-tertiary: #8994AA;
+
+  /* The light: for what is working right now, and for the marks. Never for text. */
+  --cyan: #62D6F2;
+  --violet: #9483FF;
+  --amber: #F2B65E;
+  --spectrum: linear-gradient(90deg, var(--cyan), var(--violet), var(--amber));
+  --cyan-deep: #3FB4D6;
+  --violet-deep: #7A6AF0;
+  --amber-deep: #E6A23C;
+
+  /* Outcomes, and nothing else. */
+  --success: #1E8A5A;
+  --danger: #D23C48;
+  --warning: #B7740F;
+  --neutral: #6B7385;
+
+  --sky-top: #9FB4C4;
+  --sky-mid: #DCE2E3;
+  --sky-low: #EFE3C8;
+
+  --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --radius-card: 22px;
+  --page-x: 20px;
+  --gap-cards: 12px;
+  --max-text: 640px;
+
+  --ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+  --ease-exit: cubic-bezier(0.3, 0, 0.8, 0.15);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body.paper {
+  margin: 0;
+  background: var(--paper);
+  color: var(--text);
+  font: 400 14px/20px var(--sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* A home page's backdrop: a band of sky that settles into paper. */
+.sky {
+  background:
+    linear-gradient(180deg, rgba(159, 180, 196, 0.55) 0%, rgba(239, 227, 200, 0.35) 32%, var(--paper) 55%) no-repeat,
+    var(--paper);
+}
+
+.page { max-width: var(--max-text); margin: 0 auto; padding: 12px var(--page-x) 48px; }
+
+/* Type roles: the serif is the voice of the app, the sans everything you scan. */
+.display    { font: 400 44px/46px var(--serif); letter-spacing: -0.9px; margin: 0; }
+.hero       { font: 400 40px/43px var(--serif); letter-spacing: -0.8px; margin: 0; }
+.metric     { font: 400 34px/36px var(--serif); letter-spacing: -0.5px; }
+.page-title { font: 400 30px/34px var(--serif); letter-spacing: -0.4px; margin: 0; }
+.title      { font: 400 26px/30px var(--serif); letter-spacing: -0.3px; margin: 0; }
+.card-title { font: 400 22px/27px var(--serif); letter-spacing: -0.2px; margin: 0; }
+.quote      { font: italic 400 17px/24px var(--serif); }
+.lead       { font: 400 16px/23px var(--sans); color: var(--text-secondary); margin: 0; }
+.item       { font: 500 15px/20px var(--sans); }
+.body       { font: 400 14px/20px var(--sans); color: var(--text-secondary); }
+.body-strong{ font: 500 14px/20px var(--sans); }
+.caption    { font: 400 13px/18px var(--sans); color: var(--text-tertiary); }
+.label      { font: 500 12px/16px var(--sans); letter-spacing: 0.1px; color: var(--text-tertiary); }
+.small      { font: 400 11px/15px var(--sans); color: var(--text-tertiary); }
+
+/* Mark and name: lowercase serif, a quieter italic second word. */
+.wordmark { display: inline-flex; align-items: center; gap: 8px; font: 400 24px/28px var(--serif); letter-spacing: -0.2px; color: var(--text); text-decoration: none; }
+.wordmark i { font-style: italic; color: var(--text-tertiary); }
+.wordmark svg, .wordmark img { width: 24px; height: 24px; flex: none; }
+
+/* Buttons. One ink pill per screen: the thing to do next. */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  border: 0; border-radius: 999px; cursor: pointer; text-decoration: none;
+  font: 500 16px/20px var(--sans); transition: transform 120ms var(--ease-emphasized);
+}
+.btn:active { transform: scale(0.96); }
+.btn:focus-visible, .chip:focus-visible, .text-action:focus-visible { outline: 2px solid var(--violet-deep); outline-offset: 2px; }
+.btn-primary { min-height: 52px; padding: 0 22px; background: var(--text); color: var(--paper); }
+.btn-secondary { min-height: 48px; padding: 0 18px; background: var(--surface); color: var(--text); box-shadow: inset 0 0 0 1px var(--hairline-strong); font-size: 14px; }
+.btn-compact { min-height: 40px; padding: 0 16px; background: var(--surface); color: var(--text); box-shadow: inset 0 0 0 1px var(--hairline-strong); font-size: 14px; }
+.btn-compact.primary { background: var(--text); color: var(--paper); box-shadow: none; }
+.btn[disabled] { opacity: 0.4; cursor: default; }
+.text-action { background: none; border: 0; padding: 10px 14px; font: 500 14px/20px var(--sans); color: var(--text-secondary); cursor: pointer; text-decoration: none; }
+
+/* Surfaces */
+.card {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-card);
+  box-shadow: 0 4px 12px rgba(11, 18, 32, 0.06);
+  padding: 18px;
+}
+.group { background: rgba(255, 255, 255, 0.94); border: 1px solid var(--hairline); border-radius: var(--radius-card); box-shadow: 0 4px 12px rgba(11, 18, 32, 0.06); overflow: hidden; }
+.section { margin-top: 28px; }
+.section > .label { display: block; margin: 0 0 8px 4px; }
+.row { display: flex; align-items: center; gap: 12px; min-height: 72px; padding: 12px 16px 12px 20px; }
+.row + .row { border-top: 1px solid var(--hairline); margin-left: 20px; padding-left: 0; }
+.row .text { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.row .title-line { font: 500 15px/20px var(--sans); color: var(--text); }
+.row .caption-line { font: 400 13px/18px var(--sans); color: var(--text-tertiary); }
+
+/* State */
+.status-pill { display: inline-flex; align-items: center; gap: 8px; height: 28px; padding: 0 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.7); box-shadow: inset 0 0 0 1px var(--hairline); font: 500 13px/1 var(--sans); color: var(--text-secondary); }
+.dot { width: 6px; height: 6px; border-radius: 50%; background: var(--text); flex: none; }
+.dot.success { background: var(--success); } .dot.warning { background: var(--warning); } .dot.danger { background: var(--danger); } .dot.neutral { background: var(--neutral); }
+.dot.live { background: conic-gradient(var(--cyan), var(--violet), var(--amber), var(--cyan)); animation: breathe 1.8s var(--ease-emphasized) infinite alternate; }
+@keyframes breathe { from { opacity: 1; } to { opacity: 0.35; } }
+
+.step { display: flex; gap: 14px; align-items: flex-start; }
+.step .num { width: 28px; height: 28px; border-radius: 50%; background: var(--text); color: var(--paper); display: grid; place-items: center; font: 600 13px/1 var(--sans); flex: none; }
+.step.done .num { background: var(--success); }
+
+.progress { height: 6px; border-radius: 999px; background: var(--well); overflow: hidden; }
+.progress > span { display: block; height: 100%; background: var(--spectrum); border-radius: inherit; }
+.spectrum-line { height: 2px; border-radius: 999px; background: var(--spectrum); }
+
+/* Choosing */
+.segmented { display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px; background: var(--well); }
+.segmented button { border: 0; background: transparent; border-radius: 999px; padding: 7px 14px; font: 500 14px/20px var(--sans); color: var(--text-secondary); cursor: pointer; white-space: nowrap; }
+/* Every option the same width, for a short set of values such as times. */
+.segmented.even { display: flex; }
+.segmented.even button { flex: 1; padding: 7px 4px; }
+.segmented button[aria-pressed="true"] { background: var(--surface); color: var(--text); box-shadow: inset 0 0 0 1px var(--hairline); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { height: 36px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--hairline-strong); background: var(--surface); color: var(--text); font: 500 14px/1 var(--sans); cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--paper); }
+
+/* The floating tab bar, for pages that are a set of tabs. */
+.tabbar { display: inline-flex; padding: 5px; gap: 0; border-radius: 999px; background: var(--surface); box-shadow: 0 0 0 1px var(--hairline), 0 10px 18px rgba(11, 18, 32, 0.12); }
+.tabbar a { display: inline-flex; align-items: center; gap: 7px; padding: 10px 18px; border-radius: 999px; font: 500 14px/20px var(--sans); color: var(--text-secondary); text-decoration: none; }
+.tabbar a[aria-current="page"] { background: var(--text); color: var(--paper); }
+
+a { color: var(--text); text-decoration-color: var(--hairline-strong); text-underline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Switch: ink track and paper thumb when on, as on Android. Use on <input type="checkbox" role="switch">. */
+.switch { appearance: none; -webkit-appearance: none; margin: 0; flex: none; position: relative; width: 52px; height: 32px; border-radius: 999px; background: var(--surface-raised); box-shadow: inset 0 0 0 1px var(--hairline); cursor: pointer; transition: background 160ms var(--ease-emphasized); }
+.switch::after { content: ""; position: absolute; top: 8px; left: 8px; width: 16px; height: 16px; border-radius: 50%; background: var(--text-tertiary); transition: all 160ms var(--ease-emphasized); }
+.switch:checked { background: var(--text); box-shadow: none; }
+.switch:checked::after { top: 4px; left: 24px; width: 24px; height: 24px; background: var(--paper); }
+.switch:focus-visible { outline: 2px solid var(--violet-deep); outline-offset: 2px; }
