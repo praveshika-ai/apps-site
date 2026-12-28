@@ -1,0 +1,23 @@
+---
+layout: default
+title: Company and contact - Praveshika Apps
+description: Who makes these apps, and how to reach us.
+section: company
+article: true
+---
+<h1>Company and contact</h1>
+<p class="lead">These apps are made by {{ site.data.company.name }}, a company registered in India. We also make tools for students, teachers and engineers.</p>
+
+<h2>Write to us</h2>
+<p>For a problem, an idea, a copyright question or a refund, write to <a href="mailto:{{ site.data.company.email }}">{{ site.data.company.email }}</a>. If something isn’t working, say which app and which phone. A screenshot helps.</p>
+
+<h2>Company details</h2>
+<dl class="details">
+  <div><dt>Name</dt><dd>{{ site.data.company.name }}</dd></div>
+  {% if site.data.company.cin != "" %}<div><dt>Corporate Identity Number</dt><dd>{{ site.data.company.cin }}</dd></div>{% endif %}
+  {% if site.data.company.gstin != "" %}<div><dt>GSTIN</dt><dd>{{ site.data.company.gstin }}</dd></div>{% endif %}
+  {% if site.data.company.address != "" %}<div><dt>Registered office</dt><dd>{{ site.data.company.address }}</dd></div>{% endif %}
+  {% if site.data.company.contact_person != "" %}<div><dt>For questions and complaints</dt><dd>{{ site.data.company.contact_person }}</dd></div>{% endif %}
+  {% if site.data.company.phone != "" %}<div><dt>Phone</dt><dd>{{ site.data.company.phone }}</dd></div>{% endif %}
+  <div><dt>Email</dt><dd><a href="mailto:{{ site.data.company.email }}">{{ site.data.company.email }}</a></dd></div>
+</dl>

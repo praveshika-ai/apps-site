@@ -1,0 +1,13 @@
+# The other Praveshika sites. One lotus, one color each.
+- name: Praveshika AI
+  url: https://www.praveshika.ai/
+  mark: praveshika-ai.svg
+  text: Mock interviews, résumés and coding practice for students.
+- name: Teaching Studio
+  url: https://studio.praveshika.ai/
+  mark: praveshika-teaching-studio.svg
+  text: Working examples and lesson plans for teachers.
+- name: Research Labs
+  url: https://research.praveshika.ai/
+  mark: praveshika-research-labs.svg
+  text: Interactive lessons in circuits, algorithms and AI.

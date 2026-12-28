@@ -1,0 +1,9 @@
+# Shown on the company page and at the foot of every page. Anything left empty is left out, never shown blank.
+# Indian company rules (Companies (Incorporation) Rules 2014, rule 26) ask a company's website for all of these but the GSTIN.
+name: Praveshika AI Private Limited
+email: contact@praveshika.ai
+cin: ""
+address: ""
+phone: ""
+contact_person: ""
+gstin: ""

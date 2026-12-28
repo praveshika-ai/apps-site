@@ -1,0 +1,40 @@
+<div class="demonstration" data-loop>
+  <div class="demo-heading"><h2>Make this loop yours</h2><span class="demo-context">Runs in your browser</span></div>
+  <div class="loop-stage">
+    <div class="loop-screen">
+      <canvas width="800" height="800" role="img" aria-label="A small smiling character that bounces and tumbles, with your words across the bottom"></canvas>
+      <button type="button" class="loop-toggle" data-toggle aria-label="Pause the loop"><svg viewBox="0 0 24 24" aria-hidden="true"><path data-icon d="M8 5v14M16 5v14"/></svg></button>
+    </div>
+    <div class="loop-controls">
+      <label class="field">Words
+        <input type="text" data-words value="yes, that one" maxlength="22" autocomplete="off" spellcheck="false">
+      </label>
+      <div class="field" role="group" aria-label="Trim">
+        <span class="field-line"><span>Trim</span><output data-trim>0.0 to 3.2 s</output></span>
+        <span class="trim">
+          <span class="trim-track"><span data-fill></span></span>
+          <input type="range" data-start min="0" max="48" value="0" aria-label="Start">
+          <input type="range" data-end min="0" max="48" value="48" aria-label="End">
+        </span>
+      </div>
+      <fieldset class="field"><legend>Plays</legend>
+        <span class="choices">
+          <label><input type="radio" name="plays" value="forward" checked><span>Forward</span></label>
+          <label><input type="radio" name="plays" value="backward"><span>Backward</span></label>
+          <label><input type="radio" name="plays" value="boomerang"><span>Boomerang</span></label>
+        </span>
+      </fieldset>
+      <fieldset class="field"><legend>Speed</legend>
+        <span class="choices even">
+          <label><input type="radio" name="speed" value="0.5"><span>0.5×</span></label>
+          <label><input type="radio" name="speed" value="1" checked><span>1×</span></label>
+          <label><input type="radio" name="speed" value="1.5"><span>1.5×</span></label>
+          <label><input type="radio" name="speed" value="2"><span>2×</span></label>
+        </span>
+      </fieldset>
+    </div>
+  </div>
+  <div class="demo-result"><strong data-length>3.2 s</strong><span data-summary>Plays forward, then starts again.</span></div>
+  <noscript><p class="demo-context">This part needs JavaScript. The rest of the page works without it.</p></noscript>
+</div>
+<script src="/demo/loop.js" defer></script>

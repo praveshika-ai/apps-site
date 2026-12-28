@@ -3,26 +3,52 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#8e2f7e">
   <title>{{ page.title }}</title>
-  <meta name="description" content="{{ page.description | default: site.description }}">
+  <meta name="description" content="{{ page.description }}">
+  {% if page.hidden %}<meta name="robots" content="noindex">{% else %}<link rel="canonical" href="https://apps.praveshika.ai{{ page.url }}">{% endif %}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Praveshika Apps">
   <meta property="og:title" content="{{ page.title }}">
-  <meta property="og:description" content="{{ page.description | default: site.description }}">
-  <link rel="icon" href="{{ '/marks/' | append: page.mark | default: 'gif-maker.svg' | relative_url }}" type="image/svg+xml">
-  <link rel="stylesheet" href="{{ '/css/paper.css' | relative_url }}">
-  <link rel="stylesheet" href="{{ '/css/site.css' | relative_url }}">
+  <meta property="og:description" content="{{ page.description }}">
+  <meta property="og:image" content="https://apps.praveshika.ai/img/share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="/praveshika-apps-mark.svg">
+  <link rel="preload" href="/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/site.css">
 </head>
-<body class="paper sky">
-  <main class="page words">
-    <div class="top">
-      {% if page.app %}<a class="wordmark" href="{{ page.app | relative_url }}"><img src="{{ '/marks/' | append: page.mark | relative_url }}" alt=""><span>{{ page.word }} <i>{{ page.word2 }}</i></span></a>
-      <a class="home" href="{{ '/' | relative_url }}">All apps</a>{% else %}<span class="wordmark"><span>praveshika <i>apps</i></span></span>{% endif %}
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="Praveshika Apps home"><img src="/praveshika-apps-mark.svg" alt="" width="36" height="36"><span><strong>Praveshika</strong><span>Apps</span></span></a>
+      <nav aria-label="Main navigation">
+        <a href="/gif-maker/"{% if page.section == "gif-maker" %} aria-current="page"{% endif %}>GIF Maker</a>
+        <a href="/company/"{% if page.section == "company" %} aria-current="page"{% endif %}>Contact</a>
+        <a class="button parent" href="https://www.praveshika.ai/">Praveshika AI <span aria-hidden="true">↗</span></a>
+      </nav>
     </div>
-    {{ content }}
-    <footer class="foot">
-      <span>© 2026 Praveshika AI Private Limited, India</span>
-      <a href="mailto:contact@praveshika.ai">contact@praveshika.ai</a>
-      <a href="https://www.praveshika.ai/">praveshika.ai</a>
-    </footer>
+  </header>
+  <main id="main" class="page{% if page.article %} article{% endif %}" tabindex="-1">
+{{ content }}
   </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a class="brand" href="/" aria-label="Praveshika Apps home"><img src="/praveshika-apps-mark.svg" alt="" width="36" height="36"><span><strong>Praveshika</strong><span>Apps</span></span></a>
+      <nav aria-label="Footer navigation">
+        <a href="/gif-maker/">GIF Maker</a>
+        <a href="/gif-maker/privacy/">App privacy</a>
+        <a href="/privacy/">Website privacy</a>
+        <a href="/terms/">Terms</a>
+        <a href="/refunds/">Refunds and delivery</a>
+        <a href="/company/">Company and contact</a>
+      </nav>
+      <p>
+        © 2026 {{ site.data.company.name }}{% if site.data.company.cin != "" %} · CIN {{ site.data.company.cin }}{% endif %}<br>
+        {% if site.data.company.address != "" %}Registered office: {{ site.data.company.address }}<br>{% endif %}
+        {% if site.data.company.contact_person != "" %}{{ site.data.company.contact_person }} · {% endif %}{% if site.data.company.phone != "" %}{{ site.data.company.phone }} · {% endif %}<a href="mailto:{{ site.data.company.email }}">{{ site.data.company.email }}</a>
+      </p>
+    </div>
+  </footer>
 </body>
 </html>

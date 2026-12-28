@@ -1,0 +1,41 @@
+---
+layout: default
+title: Leave a tip - Praveshika Apps
+description: Tip the people who make GIF Maker, by card, from any country.
+article: true
+hidden: true
+---
+{% comment %}
+Don't link to this page from any other page on this website. The Google Play version of our apps opens the home page
+and the privacy policy, and Google doesn't allow those to lead to a payment page of our own:
+https://support.google.com/googleplay/android-developer/answer/10281818
+The version we share directly opens this page itself (gifmaker.tipUrlWorld in the app's gradle.properties).
+{% endcomment %}
+<h1>Leave a tip</h1>
+<p class="lead">Our apps are free, with no ads and nothing locked. If one is useful to you, a tip pays for the time that goes into it and the next one.</p>
+
+<div class="tip-ways">
+{% if site.data.tips.world_url != "" %}
+  <div>
+    <h2>{% if site.data.tips.india_url != "" %}Outside India{% else %}By card{% endif %}</h2>
+    <p>Pay by card in US dollars, from any country. Your bank converts it. You choose the amount, from $1.</p>
+    <a class="button primary" href="{{ site.data.tips.world_url }}">Tip by card</a>
+  </div>
+  {% if site.data.tips.india_url != "" %}
+  <div>
+    <h2>In India</h2>
+    <p>Pay by card or net banking, in rupees. You choose the amount, from ₹50.</p>
+    <a class="button" href="{{ site.data.tips.india_url }}">Tip in rupees</a>
+  </div>
+  {% endif %}
+{% else %}
+  <div>
+    <h2>Not open yet</h2>
+    <p>We’re setting up card payments that work in any country. You’ll choose the amount, from $1, or ₹50 in India. Until then, telling a friend about the app helps just as much.</p>
+  </div>
+{% endif %}
+</div>
+
+<h2>Where it goes</h2>
+<p>To {{ site.data.company.name }}, the company in India that makes the apps.{% if site.data.tips.provider != "" %} Payments are handled by {{ site.data.tips.provider }}. We never see your card number.{% endif %}</p>
+<p>A tip is a thank-you. It unlocks nothing, and it isn’t a donation to a charity, so it can’t be deducted from your tax. If you change your mind within 30 days, <a href="/refunds/">we’ll return it</a>.</p>

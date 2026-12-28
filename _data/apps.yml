@@ -1,0 +1,3 @@
+gif_maker:
+  # The Google Play address, once the listing is live. Until then the pages say "Coming to Google Play".
+  play_url: ""

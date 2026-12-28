@@ -3,10 +3,8 @@ permalink: /gif-maker/privacy/
 layout: default
 title: GIF Maker privacy policy
 description: What GIF & Sticker Maker does with your videos, and what it never collects.
-app: /gif-maker/
-mark: gif-maker.svg
-word: gif
-word2: maker
+section: gif-maker
+article: true
 ---
 # GIF Maker privacy policy
 

@@ -1,0 +1,7 @@
+# The payment pages behind /tip/. Paste each address when the payment company has approved the account.
+# While world_url is empty, the page says that tips aren't open yet.
+world_url: ""
+# Cards and net banking in rupees, for people in India. Leave empty to offer only the worldwide page.
+india_url: ""
+# Shown as "Payments are handled by …", for example Razorpay.
+provider: ""
