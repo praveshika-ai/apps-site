@@ -60,4 +60,4 @@ Please make GIFs only of things you have the right to share. GIF Maker hosts not
 
 ## Get in touch
 
-Found a problem, or have an idea? Write to [contact@praveshika.ai](mailto:contact@praveshika.ai). The [privacy policy](privacy/) says what happens to your email.
+Found a problem, or have an idea? Open Support, then Feedback, in the app, or write to [contact@praveshika.ai](mailto:contact@praveshika.ai). The [privacy policy](privacy/) says what happens to your email.

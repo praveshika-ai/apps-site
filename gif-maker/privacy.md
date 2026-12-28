@@ -50,9 +50,9 @@ its own privacy policy. GIF Maker never sees your card or bank details.
 
 ## When you write to us
 
-If you email us from the app or this page, we receive your email address, what you wrote, and the app version and
-phone model shown in the email, which you can remove before sending. We use them only to answer you and to fix
-the problem, and we delete them when you ask.
+If you email us from the app or this page, we receive your email address, what you wrote and any picture or
+video you attached. The app's Feedback page can add the app version, Android version and phone model; it shows them
+first, and you can leave them out. We use all this only to answer you and to improve the app, and we delete it when you ask.
 
 ## Data we collect
 
